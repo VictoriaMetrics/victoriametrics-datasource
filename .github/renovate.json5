@@ -31,7 +31,10 @@
   // Mend-hosted job is killed at its 3 GB limit, which blocks every other
   // update. Transitive dependencies in yarn.lock are refreshed by hand.
   lockFileMaintenance: { enabled: false },
-  postUpdateOptions: ['gomodTidy'],
+  // yarnDedupeHighest: an update of a direct dependency leaves the old version
+  // in yarn.lock for the transitive ranges, and two copies of @lezer/common
+  // fail the typecheck.
+  postUpdateOptions: ['gomodTidy', 'yarnDedupeHighest'],
   // The Node image in the Dockerfile is handled by the custom manager below,
   // the Docker images in compose.yaml are a dev environment only.
   dockerfile: { enabled: false },
