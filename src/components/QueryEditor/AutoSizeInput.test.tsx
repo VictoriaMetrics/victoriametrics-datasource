@@ -31,6 +31,27 @@ describe('AutoSizeInput', () => {
     expect(input).toHaveValue('30s');
   });
 
+  it('commits the restored value on blur', async () => {
+    const committed: string[] = [];
+    const onCommitChange = (event: React.FormEvent<HTMLInputElement>) => committed.push(event.currentTarget.value);
+    const { rerender } = render(<AutoSizeInput aria-label='input' value='30s' onCommitChange={onCommitChange} />);
+    const input = screen.getByLabelText('input');
+
+    await userEvent.clear(input);
+    await userEvent.type(input, '2m{Enter}');
+    rerender(<AutoSizeInput aria-label='input' value='2m' onCommitChange={onCommitChange} />);
+    rerender(<AutoSizeInput aria-label='input' value='30s' onCommitChange={onCommitChange} />);
+
+    await userEvent.click(input);
+    await userEvent.tab();
+    expect(committed).toEqual(['2m', '30s']);
+  });
+
+  it('shows a NaN value', () => {
+    render(<AutoSizeInput aria-label='input' value={NaN} />);
+    expect(screen.getByLabelText('input')).toHaveValue('NaN');
+  });
+
   it('clears the input when the value is removed', () => {
     const { rerender } = render(<AutoSizeInput aria-label='input' value='30s' />);
 

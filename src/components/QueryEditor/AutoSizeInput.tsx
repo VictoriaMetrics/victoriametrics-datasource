@@ -53,7 +53,7 @@ export const AutoSizeInput = React.forwardRef<HTMLInputElement, Props>((props, r
   // render rather than in an effect, so the old text is never shown with the new value.
   const [typedText, setTypedText] = React.useState<string>();
   const [prevValue, setPrevValue] = React.useState(value);
-  if (value !== prevValue) {
+  if (!Object.is(value, prevValue)) {
     setPrevValue(value);
     setTypedText(undefined);
   }
