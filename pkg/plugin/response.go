@@ -84,6 +84,8 @@ func (pi promInstant) dataframes() (data.Frames, error) {
 			data.NewField(data.TimeSeriesTimeFieldName, nil, []time.Time{ts}),
 			data.NewField(data.TimeSeriesValueFieldName, data.Labels(res.Labels), []float64{f}),
 		).SetMeta(&data.FrameMeta{
+			Type:        data.FrameTypeNumericMulti,
+			TypeVersion: data.FrameTypeVersion{0, 1},
 			Custom: &CustomMeta{
 				ResultType: vector,
 			},
@@ -148,6 +150,8 @@ func (pr promRange) dataframes() (data.Frames, error) {
 			data.NewField(data.TimeSeriesTimeFieldName, nil, timestamps),
 			data.NewField(data.TimeSeriesValueFieldName, data.Labels(res.Labels), values),
 		).SetMeta(&data.FrameMeta{
+			Type:        data.FrameTypeTimeSeriesMulti,
+			TypeVersion: data.FrameTypeVersion{0, 1},
 			Custom: &CustomMeta{
 				ResultType: matrix,
 			},
@@ -181,6 +185,8 @@ func (ps promScalar) dataframes() (data.Frames, error) {
 			data.NewField(data.TimeSeriesTimeFieldName, nil, []time.Time{ts}),
 			data.NewField(data.TimeSeriesValueFieldName, nil, []float64{f}),
 		).SetMeta(&data.FrameMeta{
+			Type:        data.FrameTypeNumericMulti,
+			TypeVersion: data.FrameTypeVersion{0, 1},
 			Custom: &CustomMeta{
 				ResultType: scalar,
 			},
