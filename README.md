@@ -40,6 +40,7 @@ The benefits of using VictoriaMetrics plugin are the following:
 1. [Template](https://github.com/VictoriaMetrics/victoriametrics-datasource/blob/main/src/README.md#how-to-use-with-templates) queries and expressions.
 1. Get insights about query execution bottlenecks via [tracing](https://docs.victoriametrics.com/victoriametrics/#query-tracing).
 1. Automatically format queries via `Prettify` button.
+1. Use metric query results with [Grafana SQL Expressions](https://grafana.com/docs/grafana-cloud/learn-and-build/visualizations/panels-visualizations/query-transform-data/sql-expressions/) to filter, aggregate and join data. Disable query tracing for queries referenced by SQL Expressions.
 
 Try it at [VictoriaMetrics playground](https://play-grafana.victoriametrics.com/d/oS7Bi_0Wz_vm)!
 
