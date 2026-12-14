@@ -2,6 +2,15 @@
 
 ## tip
 
+* FEATURE: support Grafana SQL Expressions on the results of range, instant and scalar queries. Disable query tracing for a query that an SQL Expression reads. See [pr #644](https://github.com/VictoriaMetrics/victoriametrics-datasource/pull/644). Thanks to @next0 for contributing.
+  - **Note:** the datasource now returns query results in the same form as the Prometheus datasource. This changes some existing panels and alert rules:
+    - the value field has the name of the metric instead of `Value` when the series has a metric name. After the `Labels to fields` transformation, use the metric name instead of `Value` in the transformations that follow.
+    - an instant query gives single numbers to the `Math`, `Reduce` and `Resample` expressions. `Resample` on an instant query fails, and a time series panel with `Math` on an instant query shows no graph. Use a range query for these panels.
+    - an expression sorts the series of an instant query by labels and does not keep the order of `sort_desc` or `topk`.
+    - an alert notification from a `Classic condition` on a range query shows the metric name without labels in `metric`. The labels stay in `labels`.
+    - the partial response warning does not show on a panel that has an expression.
+    - an SQL Expression on a query with one series reads the columns `time` and `__value__` instead of `Time` and `Value`.
+
 * BUGFIX: show the current value in the `Min step`, custom `Legend` and `Vector matches` fields of the query editor when the query changes outside of them, for example after the browser Back button in Explore. Previously, these fields kept showing the old value, and leaving such a field applied the old value to the query again. See [#624](https://github.com/VictoriaMetrics/victoriametrics-datasource/issues/624). Thanks to @artemSpb96 for contributing.
 
 ## v1.0.3

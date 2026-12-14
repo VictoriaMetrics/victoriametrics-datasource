@@ -145,7 +145,9 @@ func TestResponse_getDataFrames(t *testing.T) {
 					data.NewField(data.TimeSeriesTimeFieldName, nil, []time.Time{time.Unix(1583786142, 0)}),
 					data.NewField(data.TimeSeriesValueFieldName, nil, []float64{1}),
 				).SetMeta(&data.FrameMeta{
-					Custom: &CustomMeta{ResultType: scalar},
+					Type:        data.FrameTypeNumericMulti,
+					TypeVersion: data.FrameTypeVersion{0, 1},
+					Custom:      &CustomMeta{ResultType: scalar},
 					Notices: []data.Notice{{
 						Severity: data.NoticeSeverityWarning,
 						Text:     partialResponseWarning,
@@ -199,7 +201,7 @@ func TestResponse_getDataFrames(t *testing.T) {
 				data.NewFrame("",
 					data.NewField(data.TimeSeriesTimeFieldName, nil, []time.Time{time.Unix(1583786142, 50*1e6)}),
 					data.NewField(data.TimeSeriesValueFieldName, nil, []float64{1}),
-				).SetMeta(&data.FrameMeta{Custom: &CustomMeta{ResultType: scalar}}),
+				).SetMeta(&data.FrameMeta{Type: data.FrameTypeNumericMulti, TypeVersion: data.FrameTypeVersion{0, 1}, Custom: &CustomMeta{ResultType: scalar}}),
 			}
 		},
 	}
@@ -220,7 +222,9 @@ func TestResponse_getDataFrames(t *testing.T) {
 					data.NewField(data.TimeSeriesTimeFieldName, nil, []time.Time{time.Unix(1583786142, 50*1e6)}),
 					data.NewField(data.TimeSeriesValueFieldName, nil, []float64{1}),
 				).SetMeta(&data.FrameMeta{
-					Custom: &CustomMeta{ResultType: scalar},
+					Type:        data.FrameTypeNumericMulti,
+					TypeVersion: data.FrameTypeVersion{0, 1},
+					Custom:      &CustomMeta{ResultType: scalar},
 					Notices: []data.Notice{{
 						Severity: data.NoticeSeverityWarning,
 						Text:     partialResponseWarning,
@@ -243,12 +247,12 @@ func TestResponse_getDataFrames(t *testing.T) {
 			return []*data.Frame{
 				data.NewFrame("legend ",
 					data.NewField(data.TimeSeriesTimeFieldName, nil, []time.Time{time.Unix(1583786142, 50*1e6)}),
-					data.NewField(data.TimeSeriesValueFieldName, data.Labels{"__name__": "vm_rows"}, []float64{13763}),
-				).SetMeta(&data.FrameMeta{Custom: &CustomMeta{ResultType: vector}}),
+					data.NewField("vm_rows", data.Labels{"__name__": "vm_rows"}, []float64{13763}),
+				).SetMeta(&data.FrameMeta{Type: data.FrameTypeNumericMulti, TypeVersion: data.FrameTypeVersion{0, 1}, Custom: &CustomMeta{ResultType: vector}}),
 				data.NewFrame("legend ",
 					data.NewField(data.TimeSeriesTimeFieldName, nil, []time.Time{time.Unix(1583786140, 50*1e6)}),
-					data.NewField(data.TimeSeriesValueFieldName, data.Labels{"__name__": "vm_requests"}, []float64{2000}),
-				).SetMeta(&data.FrameMeta{Custom: &CustomMeta{ResultType: vector}}),
+					data.NewField("vm_requests", data.Labels{"__name__": "vm_requests"}, []float64{2000}),
+				).SetMeta(&data.FrameMeta{Type: data.FrameTypeNumericMulti, TypeVersion: data.FrameTypeVersion{0, 1}, Custom: &CustomMeta{ResultType: vector}}),
 			}
 		},
 	}
@@ -266,16 +270,16 @@ func TestResponse_getDataFrames(t *testing.T) {
 			return []*data.Frame{
 				data.NewFrame("legend ",
 					data.NewField(data.TimeSeriesTimeFieldName, nil, []time.Time{time.Unix(1670324477, 542*1e6)}),
-					data.NewField(data.TimeSeriesValueFieldName, data.Labels{"__name__": "ingress_nginx_request_qps", "status": "100"}, []float64{1}),
-				).SetMeta(&data.FrameMeta{Custom: &CustomMeta{ResultType: matrix}}),
+					data.NewField("ingress_nginx_request_qps", data.Labels{"__name__": "ingress_nginx_request_qps", "status": "100"}, []float64{1}),
+				).SetMeta(&data.FrameMeta{Type: data.FrameTypeTimeSeriesMulti, TypeVersion: data.FrameTypeVersion{0, 1}, Custom: &CustomMeta{ResultType: matrix}}),
 				data.NewFrame("legend ",
 					data.NewField(data.TimeSeriesTimeFieldName, nil, []time.Time{time.Unix(1670324477, 542*1e6)}),
-					data.NewField(data.TimeSeriesValueFieldName, data.Labels{"__name__": "ingress_nginx_request_qps", "status": "500"}, []float64{2}),
-				).SetMeta(&data.FrameMeta{Custom: &CustomMeta{ResultType: matrix}}),
+					data.NewField("ingress_nginx_request_qps", data.Labels{"__name__": "ingress_nginx_request_qps", "status": "500"}, []float64{2}),
+				).SetMeta(&data.FrameMeta{Type: data.FrameTypeTimeSeriesMulti, TypeVersion: data.FrameTypeVersion{0, 1}, Custom: &CustomMeta{ResultType: matrix}}),
 				data.NewFrame("legend ",
 					data.NewField(data.TimeSeriesTimeFieldName, nil, []time.Time{time.Unix(1670324477, 542*1e6)}),
-					data.NewField(data.TimeSeriesValueFieldName, data.Labels{"__name__": "ingress_nginx_request_qps", "status": "200"}, []float64{3}),
-				).SetMeta(&data.FrameMeta{Custom: &CustomMeta{ResultType: matrix}}),
+					data.NewField("ingress_nginx_request_qps", data.Labels{"__name__": "ingress_nginx_request_qps", "status": "200"}, []float64{3}),
+				).SetMeta(&data.FrameMeta{Type: data.FrameTypeTimeSeriesMulti, TypeVersion: data.FrameTypeVersion{0, 1}, Custom: &CustomMeta{ResultType: matrix}}),
 			}
 		},
 	}
@@ -293,10 +297,10 @@ func TestResponse_getDataFrames(t *testing.T) {
 		want: func() data.Frames {
 			return []*data.Frame{
 				data.NewFrame("",
-					data.NewField(data.TimeSeriesValueFieldName, data.Labels{"__name__": "vm_rows"}, []float64{13763}),
+					data.NewField("vm_rows", data.Labels{"__name__": "vm_rows"}, []float64{13763}),
 				).SetMeta(&data.FrameMeta{Type: data.FrameTypeNumericMulti, TypeVersion: data.FrameTypeVersion{0, 1}, Custom: &CustomMeta{ResultType: vector}}),
 				data.NewFrame("",
-					data.NewField(data.TimeSeriesValueFieldName, data.Labels{"__name__": "vm_requests"}, []float64{2000}),
+					data.NewField("vm_requests", data.Labels{"__name__": "vm_requests"}, []float64{2000}),
 				).SetMeta(&data.FrameMeta{Type: data.FrameTypeNumericMulti, TypeVersion: data.FrameTypeVersion{0, 1}, Custom: &CustomMeta{ResultType: vector}}),
 			}
 		},
