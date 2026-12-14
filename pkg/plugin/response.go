@@ -32,6 +32,15 @@ type Value [2]interface{}
 // Labels represents timeseries labels
 type Labels map[string]string
 
+// Grafana expressions take the metric name from the name of the value field.
+// The Prometheus datasource sets this name from the __name__ label.
+func (ls Labels) valueFieldName() string {
+	if name, ok := ls[metricsName]; ok {
+		return name
+	}
+	return data.TimeSeriesValueFieldName
+}
+
 // Data contains fields
 // ResultType which defines type of the query response
 // Result resents json of the query response
@@ -82,7 +91,7 @@ func (pi promInstant) dataframes() (data.Frames, error) {
 
 		frames[i] = data.NewFrame("",
 			data.NewField(data.TimeSeriesTimeFieldName, nil, []time.Time{ts}),
-			data.NewField(data.TimeSeriesValueFieldName, data.Labels(res.Labels), []float64{f}),
+			data.NewField(res.Labels.valueFieldName(), data.Labels(res.Labels), []float64{f}),
 		).SetMeta(&data.FrameMeta{
 			Type:        data.FrameTypeNumericMulti,
 			TypeVersion: data.FrameTypeVersion{0, 1},
@@ -104,7 +113,7 @@ func (pi promInstant) alertingDataFrames() (data.Frames, error) {
 		}
 
 		frames[i] = data.NewFrame("",
-			data.NewField(data.TimeSeriesValueFieldName, data.Labels(res.Labels), []float64{f}))
+			data.NewField(res.Labels.valueFieldName(), data.Labels(res.Labels), []float64{f}))
 
 		// to show instant alert response with the table we need to define the type of the frame
 		// and it should be [0, 1] like it set in the Grafana
@@ -148,7 +157,7 @@ func (pr promRange) dataframes() (data.Frames, error) {
 
 		frames[i] = data.NewFrame("",
 			data.NewField(data.TimeSeriesTimeFieldName, nil, timestamps),
-			data.NewField(data.TimeSeriesValueFieldName, data.Labels(res.Labels), values),
+			data.NewField(res.Labels.valueFieldName(), data.Labels(res.Labels), values),
 		).SetMeta(&data.FrameMeta{
 			Type:        data.FrameTypeTimeSeriesMulti,
 			TypeVersion: data.FrameTypeVersion{0, 1},
