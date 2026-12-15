@@ -19,8 +19,8 @@
     "@lezer/generator": "1.8.1",
     "@lezer/highlight": "1.2.5",
     "@lezer/lr": "1.4.13",
-    "@rollup/plugin-node-resolve": "16.0.3",
-    "rollup": "4.70.0"
+    "@rollup/plugin-node-resolve": "16.1.0",
+    "rollup": "4.70.2"
   },
   "peerDependencies": {
     "@lezer/highlight": "1.2.5",
