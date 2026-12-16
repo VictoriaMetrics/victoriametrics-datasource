@@ -117,7 +117,7 @@
     "@grafana/plugin-ui": "0.18.1",
     "@grafana/runtime": "13.4.0",
     "@grafana/schema": "13.4.0",
-    "@grafana/ui": "100.0.0",
+    "@grafana/ui": "13.4.0",
     "@lezer/common": "1.5.7",
     "@lezer/highlight": "1.2.5",
     "@lezer/lr": "1.4.13",
