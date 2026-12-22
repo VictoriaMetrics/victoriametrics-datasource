@@ -18,12 +18,12 @@
   "devDependencies": {
     "@lezer/generator": "1.8.1",
     "@lezer/highlight": "1.2.5",
-    "@lezer/lr": "1.4.13",
+    "@lezer/lr": "1.4.14",
     "@rollup/plugin-node-resolve": "16.1.0",
-    "rollup": "4.70.2"
+    "rollup": "5.0.4"
   },
   "peerDependencies": {
     "@lezer/highlight": "1.2.5",
-    "@lezer/lr": "1.4.13"
+    "@lezer/lr": "1.4.14"
   }
 }
