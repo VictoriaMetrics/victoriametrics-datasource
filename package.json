@@ -87,7 +87,9 @@
   "resolutions": {
     "immutable@^3.8.2": "5.2.1",
     "basic-ftp@^5.2.0": "6.2.6",
-    "tar@^7.5.7": "8.1.10"
+    "tar@^7.5.7": "8.1.10",
+    "parse5@^7.0.0": "8.1.1",
+    "parse5@^7.2.1": "8.1.1"
   },
   "dependenciesMeta": {
     "@parcel/watcher": {
