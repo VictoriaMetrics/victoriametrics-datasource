@@ -75,7 +75,7 @@ fmt:
 vet:
 	go vet ./pkg/...
 
-check-all: fmt vet golangci-lint
+check-all: fmt vet lint
 
 vm-plugin-check: vm-plugin-release plugincheck2
 	$(eval PACKAGE_NAME := $(PLUGIN_ID)-$(PKG_TAG)) \
