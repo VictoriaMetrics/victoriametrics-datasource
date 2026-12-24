@@ -188,7 +188,7 @@ func (q *Query) addIntervalToFrame(frame *data.Frame) {
 }
 
 func labelsToString(labels data.Labels) string {
-	if labels == nil || len(labels) < 1 {
+	if len(labels) < 1 {
 		return "{}"
 	}
 
