@@ -20,7 +20,7 @@
     "@lezer/highlight": "1.2.5",
     "@lezer/lr": "1.4.14",
     "@rollup/plugin-node-resolve": "16.1.0",
-    "rollup": "5.0.4"
+    "rollup": "5.2.1"
   },
   "peerDependencies": {
     "@lezer/highlight": "1.2.5",
